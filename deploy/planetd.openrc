@@ -1,0 +1,26 @@
+#!/sbin/openrc-run
+
+name="planetd"
+description="TERRA persistent planet daemon"
+
+command="/usr/local/bin/planetd"
+command_args="--data-dir /srv/raid/planet-sim --world terra --socket /srv/raid/planet-sim/planetd.sock --width 720 --height 360 --seed 20261227 --threads 12 --offline-cap-days 30 --checkpoint-every 20 --spinup-years 2.0"
+command_user="planet:planet"
+supervisor="supervise-daemon"
+respawn_delay="2"
+respawn_max="0"
+respawn_period="30"
+retry="SIGTERM/20/SIGKILL/5"
+pidfile="/run/planetd.pid"
+output_log="/srv/raid/planet-sim/logs/planetd.log"
+error_log="/srv/raid/planet-sim/logs/planetd.err"
+
+depend() {
+    need localmount
+    after net
+    use logger
+}
+
+start_pre() {
+    checkpath --directory --owner planet:planet --mode 0755 /srv/raid/planet-sim /srv/raid/planet-sim/logs
+}

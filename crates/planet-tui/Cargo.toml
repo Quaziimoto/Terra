@@ -1,0 +1,17 @@
+[package]
+name = "planet-tui"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+planet-core = { path = "../planet-core" }
+serde.workspace = true
+bincode.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+ratatui.workspace = true
+crossterm.workspace = true
+
+[[bin]]
+name = "planet-tui"
+path = "src/main.rs"

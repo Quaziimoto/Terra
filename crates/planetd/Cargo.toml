@@ -1,0 +1,27 @@
+[package]
+name = "planetd"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+planet-core = { path = "../planet-core" }
+serde.workspace = true
+bincode.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+signal-hook.workspace = true
+rayon.workspace = true
+
+[[bin]]
+name = "planetd"
+path = "src/bin/planetd.rs"
+
+[[bin]]
+name = "planetctl"
+path = "src/bin/planetctl.rs"
+
+[[bin]]
+name = "planet-ensemble"
+path = "src/bin/ensemble.rs"
